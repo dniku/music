@@ -142,6 +142,8 @@ R2. | % 121
   cis''2-1 dis''4-2 | % 130
   e''2-3 cis''4-1 | % 131
   cis''2.-1 | % 132
+  }
+  \tag #'chorusACadence {
   r2 dis''4-4 | % 133
   dis''4-4 ais'4-1 cis''4-3 | % 134
   bis'2.-2 ~ | % 135
@@ -304,6 +306,8 @@ cis2.:m | % 121
   s2 s4 | % 130
   cis2:m s4 | % 131
   s2. | % 132
+  }
+  \tag #'chorusACadence {
   dis2 s4 | % 133
   s4 s4 s4 | % 134
   gis,2. | % 135
@@ -363,27 +367,33 @@ gis,2 s4 | % 149
 
 \include "bridge.ily"
 
-inSongOrder = #(define-music-function (source bridge) (ly:music? ly:music?)
+inSongOrder = #(define-music-function (source bridge secondChorusCadence) (ly:music? ly:music? symbol?)
 #{
   \repeat volta 2 { \bar ".|:" \keepWithTag #'(theme) $(ly:music-deep-copy source) }
   \keepWithTag #'(variant rise themeReturn) $(ly:music-deep-copy source)
   \keepWithTag #'(verse) $(ly:music-deep-copy source)
-  \keepWithTag #'(chorusA chorusBStart chorusBLine ending) $(ly:music-deep-copy source)
+  \keepWithTag #'(chorusA chorusACadence chorusBStart chorusBLine ending) $(ly:music-deep-copy source)
   \keepWithTag #'(verse) $(ly:music-deep-copy source)
   \repeat volta 2 { \bar ".|:" \keepWithTag #'(chorusA) $(ly:music-deep-copy source) }
+  \alternative {
+    { \keepWithTag #'chorusACadence $(ly:music-deep-copy source) }
+    { \keepWithTag #secondChorusCadence $(ly:music-deep-copy source) }
+  }
   \keepWithTag #'(theme) $(ly:music-deep-copy source)
   $bridge
   \keepWithTag #'(variant) $(ly:music-deep-copy source)
-  \keepWithTag #'(chorusA chorusBStart) $(ly:music-deep-copy source)
+  \keepWithTag #'(chorusA chorusACadence chorusBStart) $(ly:music-deep-copy source)
   \repeat volta 3 { \keepWithTag #'(chorusBLine) $(ly:music-deep-copy source) }
   \keepWithTag #'(ending) $(ly:music-deep-copy source)
 #})
 
 melody = {
   \clef treble \key e \major \time 3/4 \tempo 4 = 210
-  \inSongOrder \sourceMelody { R2.*70 }
+  \inSongOrder \sourceMelody { R2.*70 } #'ending
 }
-harmonies = \inSongOrder \sourceHarmonies { \transpose c c' \bridgeMusic }
+% The second vocal ending changes, but the recording retains D# -> G# here.
+% https://www.youtube.com/watch?v=FVbDZaUuNvQ&t=182 (bars 213–216)
+harmonies = \inSongOrder \sourceHarmonies { \transpose c c' \bridgeMusic } #'chorusACadence
 
 \include "lyrics.ily"
 
@@ -421,9 +431,10 @@ sectionMarks = {
   s2.*16 \break s2.*16
   \barNumberCheck #185
   \break
-  \mark \markup "Припев 2 ×2 · 2:38.16 / 2:51.88"
+  \mark \markup "Припев 2 · 2:38.16 / 2:51.88"
   s2.*16
-  \set Score.currentBarNumber = #217
+  \set Score.currentBarNumber = #213
+  s2.*4
   \barNumberCheck #217
   \break
   \autoLineBreaksOn

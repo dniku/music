@@ -52,13 +52,14 @@ songLyrics = \lyricmode {
   \skip 2 "I'll carry them with me"4 \skip 2.*3 |
   \barNumberCheck #185
 
-  % The repeated notes carry different words on the two passes.
+  % Common opening, with separate vocal endings on the two passes.
   \repeat volta 2 {
     \chorusOpeningLyrics
-    \markup \column {
-      "1. She gives and she takes"
-      "2. She goes her way"
-    }2.*8 |
+    "1. She gives and she takes"2.*4 |
+  }
+  \alternative {
+    { \skip 2.*4 }
+    { \chorusEndingLyrics }
   }
   \skip 2.*16 |
   \barNumberCheck #233
