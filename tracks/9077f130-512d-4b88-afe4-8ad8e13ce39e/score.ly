@@ -374,11 +374,8 @@ inSongOrder = #(define-music-function (source bridge secondChorusCadence) (ly:mu
   \keepWithTag #'(verse) $(ly:music-deep-copy source)
   \keepWithTag #'(chorusA chorusACadence chorusBStart chorusBLine ending) $(ly:music-deep-copy source)
   \keepWithTag #'(verse) $(ly:music-deep-copy source)
-  \repeat volta 2 { \bar ".|:" \keepWithTag #'(chorusA) $(ly:music-deep-copy source) }
-  \alternative {
-    { \keepWithTag #'chorusACadence $(ly:music-deep-copy source) }
-    { \keepWithTag #secondChorusCadence $(ly:music-deep-copy source) }
-  }
+  \keepWithTag #'(chorusA chorusACadence chorusBStart chorusBLine) $(ly:music-deep-copy source)
+  \keepWithTag #secondChorusCadence $(ly:music-deep-copy source)
   \keepWithTag #'(theme) $(ly:music-deep-copy source)
   $bridge
   \keepWithTag #'(variant) $(ly:music-deep-copy source)
@@ -422,7 +419,7 @@ sectionMarks = {
   \mark \markup "Куплет 1 · 1:15.88"
   s2.*16 \break s2.*16
   \barNumberCheck #121
-  \break
+  \pageBreak
   \mark \markup "Припев 1 · 1:43.31"
   s2.*16 \break s2.*16
   \barNumberCheck #153
@@ -431,25 +428,25 @@ sectionMarks = {
   s2.*16 \break s2.*16
   \barNumberCheck #185
   \break
-  \mark \markup "Припев 2 · 2:38.16 / 2:51.88"
+  \mark \markup "Припев 2 · 2:38.16"
+  s2.*16 \break
+  \barNumberCheck #201
+  \mark \markup "2:51.88"
   s2.*16
-  \set Score.currentBarNumber = #213
-  s2.*4
   \barNumberCheck #217
   \break
   \autoLineBreaksOn
   \mark \markup "Тема · 3:05.59"
   s2.*16
   \barNumberCheck #233
-  \break
+  \pageBreak
   \autoLineBreaksOff
   \mark \markup "Бридж · 3:19.31"
   s2.*14 \break
-  s2.*12 \break
-  s2.*12 \break
-  s2.*12 \break
-  s2.*12 \break
-  s2.*8
+  s2.*14 \break
+  s2.*14 \break
+  s2.*14 \break
+  s2.*14
   \barNumberCheck #303
   \break
   \autoLineBreaksOn

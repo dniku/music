@@ -64,12 +64,12 @@ stages:
       size: 1345
     - path: tracks/9077f130-512d-4b88-afe4-8ad8e13ce39e/lyrics.ily
       hash: md5
-      md5: dbe5461ef8662f07347a4cfa00410fc4
-      size: 3075
+      md5: 7f179e04373cb4b2cdfc1baca8351ce4
+      size: 2937
     - path: tracks/9077f130-512d-4b88-afe4-8ad8e13ce39e/score.ly
       hash: md5
-      md5: ea6b8eb5927ccee2de3ac13b698cd195
-      size: 17113
+      md5: bc09e6f8eb6b4d60318dd071a05499d4
+      size: 17031
     outs:
     - path: build/within-temptation--mother-earth/score.midi
       hash: md5
@@ -77,8 +77,8 @@ stages:
       size: 10025
     - path: build/within-temptation--mother-earth/score.pdf
       hash: md5
-      md5: 83fd206b7aab7990617092d100f8cd44
-      size: 833765
+      md5: c9647f0c7e2d0107ec156dbc356df1a2
+      size: 858299
   convert-score-source:
     cmd: mkdir -p build/within-temptation--mother-earth && nix shell 
       --inputs-from . nixpkgs#lilypond --command musicxml2ly --absolute 
