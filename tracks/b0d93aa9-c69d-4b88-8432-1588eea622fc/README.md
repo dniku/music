@@ -1,12 +1,12 @@
 # Avantasia — «Lost in Space»
 
-[score.ly](score.ly) — основная версия со вступлением, публикуемая на Pages и собираемая командой `render-avantasia--lost-in-space`. Ритм и синхронизация рук ещё черновые.
+[score.ly](score.ly) — ручное снятие четырёх клавишных партий. Это основная партитура на Pages; локальная сборка: `nix run .#render-avantasia--lost-in-space`.
 
 [piano-roll.ly](piano-roll.ly) — отдельная черновая фортепианная аранжировка, восстановленная из видео. Она сохранена в репозитории и собирается командой `render-lost-in-space-piano-roll`, но не публикуется в карточке песни. Метод и ограничения — [piano-roll/README.md](piano-roll/README.md).
 
 ## Источники
 
-[Черновик по MIDI коллеги](drafts/colleague.ly) — четыре клавишные партии из предоставленного `lost-in-space-human.midi` (исходник в DVC: `reference/lost-in-space-human.midi`). В нотации первый пустой такт файла опущен, исполнительские отклонения округлены; точные длительности остаются в исходном MIDI. Сборка PDF и нотного MIDI: `nix run .#dvc -- repro --single-item tracks/b0d93aa9-c69d-4b88-8432-1588eea622fc/dvc.yaml:render-colleague`. На сайте этот вариант не публикуется.
+Источник ручного снятия — предоставленный MIDI коллеги (`reference/lost-in-space-human.midi`, хранится в DVC). Первый пустой такт в партитуре опущен, исполнительские отклонения округлены; точный тайминг сохранён в исходном MIDI.
 
 Выбранная студийная запись, релизный контекст и внешние источники описаны
 в [recordings.json](reference/recordings.json). MusicBrainz различает студийную,
