@@ -14,10 +14,22 @@
   title = "Lost in Space"
   composer = "Avantasia"
   subtitle = "Клавишные партии · ручное снятие"
+  subsubtitle = "В начале строки — номер такта и время в клипе на YouTube."
   tagline = ##f
 }
 
 global = { \numericTimeSignature \time 4/4 \key d \major }
+tempoBpm = 122
+
+% The stereo comparison places the downbeat of printed bar 1 at 0.315 s.
+#(define (video-bar-number bar measure-position alternative context)
+   (let* ((time (+ 315/1000 (* (- bar 1) 4 (/ 60 tempoBpm))))
+          (cs (round (* 100 time))))
+     (make-with-url-markup
+      (format #f "https://www.youtube.com/watch?v=o26SlmROH5Q&t=~ds" (floor time))
+      (format #f "~d  ·  ~d:~2,'0d.~2,'0d" bar
+              (quotient cs 6000) (modulo (quotient cs 100) 60) (modulo cs 100)))))
+
 % All parts use scientific pitch: in \fixed c' an unmarked c is C4.
 piano = \fixed c' {
   r8 e d' e cis' e a d | g, d d' d cis' d a fis | b,4 r4 r2 | R1 |
@@ -96,7 +108,7 @@ lineBreaks = {
 parts = \new StaffGroup <<
   \new Staff = "synth" \with {
     instrumentName = "Synth" shortInstrumentName = "Synth" midiInstrument = "lead 2 (sawtooth)"
-  } { \global \tempo 4 = 122 << \synth \tag #'print \lineBreaks >> }
+  } { \global \tempo 4 = #tempoBpm << \synth \tag #'print \lineBreaks >> }
   \new Staff = "solo" \with {
     instrumentName = "Synth solo" shortInstrumentName = "Solo" midiInstrument = "lead 2 (sawtooth)"
   } { \global \solo }
@@ -113,6 +125,12 @@ parts = \new StaffGroup <<
   \layout {
     indent = 17\mm
     short-indent = 14\mm
+    \context {
+      \Score
+      barNumberVisibility = #all-bar-numbers-visible
+      barNumberFormatter = #video-bar-number
+      \override BarNumber.self-alignment-X = #LEFT
+    }
     \context { \Staff \RemoveAllEmptyStaves }
   }
 }
