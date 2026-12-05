@@ -13,8 +13,8 @@ stages:
       size: 34267
     - path: tracks/b0d93aa9-c69d-4b88-8432-1588eea622fc/score.ly
       hash: md5
-      md5: 72d77083cff6b651f11110a682faf1cc
-      size: 4685
+      md5: 32e2ee67e7199685863644f1b20fff81
+      size: 9681
     outs:
     - path: build/avantasia--lost-in-space/score.midi
       hash: md5
@@ -22,8 +22,8 @@ stages:
       size: 2502
     - path: build/avantasia--lost-in-space/score.pdf
       hash: md5
-      md5: b7ef0285f1b5ccdcf05028fd6a34cde1
-      size: 265777
+      md5: 466c82c59d6a3102ff900f65f64dbb90
+      size: 358681
   fetch-reference:
     cmd: nix run .#fetch-youtube-audio -- 
       https://www.youtube.com/watch?v=o26SlmROH5Q 251 

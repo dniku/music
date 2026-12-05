@@ -1,6 +1,6 @@
 # Avantasia — «Lost in Space»
 
-[score.ly](score.ly) — ручное снятие четырёх клавишных партий. Это основная партитура на Pages; локальная сборка: `nix run .#render-avantasia--lost-in-space`.
+[score.ly](score.ly) — ручное снятие четырёх клавишных партий для игры в группе. PDF раскладывает материал на две руки, а MIDI сохраняет все исходные дорожки, включая помеченное в PDF как `skip`. Регистрационные настройки в нотах — исполнительская рекомендация для [Yamaha PSR-E363 (память регистраций, стр. 43)](https://data.yamaha.com/files/download/other_assets/7/890277/psre363_en_om_b0.pdf#page=43), не идентификация студийных тембров. Локальная сборка: `nix run .#render-avantasia--lost-in-space`.
 
 [piano-roll.ly](piano-roll.ly) — отдельная черновая фортепианная аранжировка, восстановленная из видео. Она сохранена в репозитории и собирается командой `render-lost-in-space-piano-roll`, но не публикуется в карточке песни. Метод и ограничения — [piano-roll/README.md](piano-roll/README.md).
 
