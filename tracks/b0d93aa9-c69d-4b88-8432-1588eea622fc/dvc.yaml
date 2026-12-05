@@ -1,4 +1,18 @@
 stages:
+  render-colleague:
+    wdir: ../..
+    cmd: >-
+      output=$(nix build --no-link --print-out-paths .#lost-in-space-colleague) &&
+      mkdir -p build/avantasia--lost-in-space &&
+      install --mode=0644 "$output/score.pdf" build/avantasia--lost-in-space/colleague.pdf &&
+      install --mode=0644 "$output/score.midi" build/avantasia--lost-in-space/colleague.midi
+    deps:
+      - flake.nix
+      - flake.lock
+      - tracks/b0d93aa9-c69d-4b88-8432-1588eea622fc/drafts/colleague.ly
+    outs:
+      - build/avantasia--lost-in-space/colleague.pdf
+      - build/avantasia--lost-in-space/colleague.midi
   fetch-piano-roll:
     wdir: ../..
     # The existing fetcher accepts any yt-dlp format, including video-only 299.

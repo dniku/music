@@ -193,3 +193,31 @@ stages:
       hash: md5
       md5: fad39a6102e95000fa575306d8c6a9e3
       size: 3199825
+  render-colleague:
+    cmd: output=$(nix build --no-link --print-out-paths 
+      .#lost-in-space-colleague) && mkdir -p build/avantasia--lost-in-space && 
+      install --mode=0644 "$output/score.pdf" 
+      build/avantasia--lost-in-space/colleague.pdf && install --mode=0644 
+      "$output/score.midi" build/avantasia--lost-in-space/colleague.midi
+    deps:
+    - path: flake.lock
+      hash: md5
+      md5: 6a21cca91947c258cf9ac502091e3bde
+      size: 567
+    - path: flake.nix
+      hash: md5
+      md5: bce415095bf2a08abd2fb6ceaaa4bdd6
+      size: 34446
+    - path: tracks/b0d93aa9-c69d-4b88-8432-1588eea622fc/drafts/colleague.ly
+      hash: md5
+      md5: 962667db273739a69eea3888857f3028
+      size: 4074
+    outs:
+    - path: build/avantasia--lost-in-space/colleague.midi
+      hash: md5
+      md5: b8d4eff57eadafca1ae8e14ce70a0f1e
+      size: 2502
+    - path: build/avantasia--lost-in-space/colleague.pdf
+      hash: md5
+      md5: 1f25334dface6fb72cac37d1c4f9ce70
+      size: 242197

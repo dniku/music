@@ -6,6 +6,8 @@
 
 ## Источники
 
+[Черновик по MIDI коллеги](drafts/colleague.ly) — четыре клавишные партии из предоставленного `lost-in-space-human.midi` (исходник в DVC: `reference/lost-in-space-human.midi`). В нотации первый пустой такт файла опущен, исполнительские отклонения округлены; точные длительности остаются в исходном MIDI. Сборка PDF и нотного MIDI: `nix run .#dvc -- repro --single-item tracks/b0d93aa9-c69d-4b88-8432-1588eea622fc/dvc.yaml:render-colleague`. На сайте этот вариант не публикуется.
+
 Выбранная студийная запись, релизный контекст и внешние источники описаны
 в [recordings.json](reference/recordings.json). MusicBrainz различает студийную,
 radio edit, alternate, extended, video и концертные версии. Тождество

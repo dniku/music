@@ -907,6 +907,9 @@
             scoreSourceFor system "blown-away-solo-photo" ./tracks/e889154d-ae2d-43f0-bd2d-df87d068c0f3/drafts
               "solo-photo.ly";
           "${pianoRoll.name}" = pianoRollScoreFor system;
+          lost-in-space-colleague =
+            scoreSourceFor system "lost-in-space-colleague" ./tracks/b0d93aa9-c69d-4b88-8432-1588eea622fc/drafts
+              "colleague.ly";
           artifacts = artifactBundleFor system;
           default = allScoresFor system;
           pdfs = pdfBundleFor system;
