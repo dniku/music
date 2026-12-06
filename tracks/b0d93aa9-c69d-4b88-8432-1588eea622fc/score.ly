@@ -110,13 +110,13 @@ solo = \fixed c' {
   R1*17 \barNumberCheck #103
 }
 
-% Breaks are shared so that layers at the same instant remain vertically aligned.
+% Start each verse, chorus and bridge on a new system with its video timestamp.
 lineBreaks = {
   \autoLineBreaksOff
-  s1*4 \break s1*4 \break s1*10 \break s1*7 \break
-  s1*7 \break s1*8 \break s1*9 \pageBreak s1*7 \break
-  s1*8 \break s1*8 \break s1*4 \break s1*4 \break
-  s1*6 \break s1*8 \break s1*8 \bar "|."
+  s1*4 \break s1*3 \break s1*11 \break s1*6 \break
+  s1*8 \break s1*7 \break s1*10 \pageBreak s1*7 \break
+  s1*8 \break s1*8 \break s1*4 \break s1*6 \break
+  s1*6 \break s1*6 \break s1*8 \bar "|."
 }
 
 registrations = {
@@ -128,10 +128,28 @@ registrations = {
   s1*4 \mark \markup \box "B"
 }
 
+% Section starts in the official clip; verse labels mark the bar of the vocal pickup.
+sectionAt = #(define-music-function (bar label) (integer? string?)
+  #{ \barNumberCheck #bar \sectionLabel \markup \small \bold #label #})
+
+songForm = {
+         \sectionAt 1 "Вступление"
+  s1*7   \sectionAt 8 "Куплет 1 (затакт)"
+  s1*17  \sectionAt 25 "Припев 1"
+  s1*15  \sectionAt 40 "Куплет 2 (затакт)"
+  s1*17  \sectionAt 57 "Припев 2"
+  s1*16  \sectionAt 73 "Бридж"
+  s1*10  \sectionAt 83 "Проигрыш"
+  s1*4   \sectionAt 87 "Вход вокала"
+  s1*2   \sectionAt 89 "Финальный припев"
+  s1*14  \barNumberCheck #103
+  \textEndMark \markup \small \italic "Далее — кода без выписанных клавишных"
+}
+
 parts = \new StaffGroup <<
   \new Staff = "synth" \with {
     instrumentName = "Synth" shortInstrumentName = "Synth" midiInstrument = "lead 2 (sawtooth)"
-  } { \global \tempo 4 = #tempoBpm << \synth \tag #'print \lineBreaks \tag #'print \registrations >> }
+  } { \global \tempo 4 = #tempoBpm << \synth \tag #'print << \lineBreaks \registrations \songForm >> >> }
   \new Staff = "solo" \with {
     instrumentName = "Synth solo" shortInstrumentName = "Synth solo" midiInstrument = "lead 2 (sawtooth)"
   } { \global \solo }
