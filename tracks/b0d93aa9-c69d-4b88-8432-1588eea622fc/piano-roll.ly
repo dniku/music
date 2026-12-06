@@ -2,6 +2,17 @@
 \include "piano-roll.ily"
 \include "piano-roll-lyrics.ily"
 
+pianoRollLyrics = \lyricmode {
+  \songWords ##t
+  \repeat unfold 3 { \skip 2. "Forever"4 | }
+  \skip 1*2 |
+  \barNumberCheck #108
+}
+
+#(if (not (equal? (ly:music-length pianoRollLyrics)
+                  (ly:music-length pianoRollRight)))
+     (ly:error "Piano-roll lyrics must span the complete 107-bar arrangement"))
+
 #(set-global-staff-size 16)
 \paper {
   #(set-paper-size "a4")

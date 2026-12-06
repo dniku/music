@@ -11,10 +11,14 @@ stages:
       hash: md5
       md5: b75105e944db7fce18948a574e7097e5
       size: 34267
+    - path: tracks/b0d93aa9-c69d-4b88-8432-1588eea622fc/piano-roll-lyrics.ily
+      hash: md5
+      md5: 3d9e9b47067dbafabd1f7e35237187d5
+      size: 3726
     - path: tracks/b0d93aa9-c69d-4b88-8432-1588eea622fc/score.ly
       hash: md5
-      md5: 16cab2602eef8dc6b584755d1b05d797
-      size: 8126
+      md5: 1dbf12bcf5043b27147f55fdbf6a5f2c
+      size: 8459
     outs:
     - path: build/avantasia--lost-in-space/score.midi
       hash: md5
@@ -22,8 +26,8 @@ stages:
       size: 2502
     - path: build/avantasia--lost-in-space/score.pdf
       hash: md5
-      md5: cf00bde1847cbe1134f01fcfcd61f52a
-      size: 373744
+      md5: 71560249b3824281f05796c1f698156a
+      size: 388636
   fetch-reference:
     cmd: nix run .#fetch-youtube-audio -- 
       https://www.youtube.com/watch?v=o26SlmROH5Q 251 
@@ -118,20 +122,20 @@ stages:
       size: 567
     - path: flake.nix
       hash: md5
-      md5: 2130518f9208e42c41b5eb23c0cc3597
-      size: 25377
+      md5: b75105e944db7fce18948a574e7097e5
+      size: 34267
     - path: tracks/b0d93aa9-c69d-4b88-8432-1588eea622fc/piano-roll-lyrics.ily
       hash: md5
-      md5: 5270180a68baf0b342031ba514819e6c
-      size: 3026
+      md5: 3d9e9b47067dbafabd1f7e35237187d5
+      size: 3726
     - path: tracks/b0d93aa9-c69d-4b88-8432-1588eea622fc/piano-roll.ily
       hash: md5
       md5: 88183aaf0230afd03392f2ff2228e63b
       size: 14675
     - path: tracks/b0d93aa9-c69d-4b88-8432-1588eea622fc/piano-roll.ly
       hash: md5
-      md5: 6ad4220b033bcc86377e990e0f19e4ef
-      size: 1912
+      md5: 83d253ade1c9d8a751839082e9c5b583
+      size: 2231
     outs:
     - path: build/avantasia--lost-in-space/piano-roll.midi
       hash: md5
@@ -139,8 +143,8 @@ stages:
       size: 12965
     - path: build/avantasia--lost-in-space/piano-roll.pdf
       hash: md5
-      md5: de749500a44c55fd49eaa40360f84ed9
-      size: 736413
+      md5: d7e9faf60642dc6eb3389097291667f0
+      size: 735629
   render-piano-roll-audition:
     cmd: nix run .#render-midi-audition -- 
       build/avantasia--lost-in-space/piano-roll.midi 

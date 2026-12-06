@@ -1,5 +1,6 @@
 \version "2.24.0"
 \language "nederlands"
+\include "piano-roll-lyrics.ily"
 
 #(set-global-staff-size 16)
 \paper {
@@ -114,7 +115,7 @@ solo = \fixed c' {
 lineBreaks = {
   \autoLineBreaksOff
   s1*4 \break s1*3 \break s1*11 \break s1*6 \break
-  s1*8 \break s1*7 \break s1*10 \pageBreak s1*7 \break
+  s1*8 \break s1*7 \break s1*10 \break s1*7 \break
   s1*8 \break s1*8 \break s1*4 \break s1*6 \break
   s1*6 \break s1*6 \break s1*8 \bar "|."
 }
@@ -169,11 +170,19 @@ parts = \new StaffGroup <<
   \line { \bold "C · т. 53" "   ≤ 074 (ре5): 102   /   выше: 362. Левая ведёт пульс, правая держит струны." }
   \line { \bold "D · т. 83" "   ≤ 062 (ре4): 102   /   выше: 362. Соло — левой; низкое си-бемоль струнных звучит лидом." }
   \line { "C можно вызвать в паузе до т. 47: тогда две длинные ноты в т. 51–52 тоже прозвучат лидом." }
-  \line { \italic "Без транспозиции и Dual. Общие клавиши нажимать один раз." }
+  \line { \italic "Без транспозиции и Dual. Общие клавиши нажимать один раз. Слова — только в тактах с клавишными." }
 }
 
 \score {
-  \compressMMRests \parts
+  \compressMMRests <<
+    \new Lyrics \with {
+      \RemoveAllEmptyStaves
+      \override VerticalAxisGroup.staff-affinity = #DOWN
+      \override LyricText.font-size = #-1
+      \override LyricText.self-alignment-X = #LEFT
+    } \songWords ##f
+    \parts
+  >>
   \layout {
     indent = 17\mm
     short-indent = 14\mm
